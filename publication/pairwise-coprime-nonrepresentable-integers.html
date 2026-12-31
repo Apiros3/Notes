@@ -59,17 +59,34 @@
 
 </head>
 <body class="paper-page">
+  <!-- site-navigation -->
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="../../index.html">Apiros3</a>
+      <a class="brand" href="../../">Apiros3</a>
       <nav class="main-nav" id="main-navigation" aria-label="Primary navigation">
         <ul class="nav-list">
-          <li class="nav-item"><a href="../../index.html" class="nav-link">About</a></li><li class="nav-item"><a href="../../publications/index.html" class="nav-link current" aria-current="page">Publications / Talks</a></li><li class="nav-item"><a href="../../posts/index.html" class="nav-link">Blog</a></li>
+          <li class="nav-item"><a href="../../" class="nav-link">About</a></li><li class="nav-item"><a href="../../publications/" class="nav-link current" aria-current="page">Publications / Talks</a></li><li class="nav-item"><a href="../../posts/" class="nav-link">Blog</a></li>
         </ul>
       </nav>
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="main-navigation" aria-expanded="false" onclick="toggleNav()">☰</button>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="main-navigation" aria-expanded="false">☰</button>
     </div>
   </header>
+  <script>
+    (() => {
+      const menu = document.getElementById('main-navigation');
+      const button = document.querySelector('.nav-toggle');
+      button.addEventListener('click', () => {
+        button.setAttribute('aria-expanded', String(menu.classList.toggle('show')));
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.classList.contains('show')) {
+          button.click();
+          button.focus();
+        }
+      });
+    })();
+  </script>
+  <!-- /site-navigation -->
 
   <main class="container">
     <article>
@@ -98,22 +115,8 @@
   url = {https://apiros3.github.io/Notes/publication/pairwise-coprime-nonrepresentable-integers.html}
 }</code></pre>
       </section>
-      <p class="paper-back"><a href="../../publications/index.html">All publications and preprints</a></p>
+      <p class="paper-back"><a href="../../publications/">All publications and preprints</a></p>
     </article>
   </main>
-  <script>
-    function toggleNav() {
-      const nav = document.querySelector('.main-nav');
-      const expanded = nav.classList.toggle('show');
-      document.querySelector('.nav-toggle').setAttribute('aria-expanded', String(expanded));
-    }
-    document.addEventListener('keydown', function(event) {
-      const nav = document.querySelector('.main-nav');
-      if (event.key === 'Escape' && nav.classList.contains('show')) {
-        toggleNav();
-        document.querySelector('.nav-toggle').focus();
-      }
-    });
-  </script>
 </body>
 </html>
